@@ -3,6 +3,8 @@ import Image from "next/image";
 
 export default function Home() {
   return (
-   <Button>submit next</Button>
+    <div>
+      <Button>submit next</Button>
+    </div>
   );
 }

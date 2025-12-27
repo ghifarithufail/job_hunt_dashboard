@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+// import { Geist, Geist_Mono } from "next/font/google";
+import { Epilogue } from "next/font/google";
 import "./globals.css";
+import Sidebar from "@/components/layouts/sidebar";
+import Header from "@/components/layouts/Header";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const epilogue = Epilogue({
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+// const geistMono = Geist_Mono({
+//   variable: "--font-geist-mono",
+//   subsets: ["latin"],
+// });
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -25,9 +27,33 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        // className={`${geistSans.variable} ${geistMono.variable}`}>
+        className={`${epilogue.className}`}
       >
-        {children}
+        <main>
+          <div className="border-t">
+            <div className="bg-background">
+              <div className="flex flex-row">
+                <div className="hidden lg:block w-[18%] lg:border-2 p-4">
+                  test
+                </div>
+                <div className="hidden lg:col-span-5 overflow-auto col-span-6 lg:block w-[82%] lg:border-2 p-4">
+                  test
+                </div>
+              </div>
+              <div className="flex flex-row">
+                <div className="hidden lg:block w-[18%]">
+                  <Sidebar />
+                </div>
+                <div className="col-span-3 overflow-auto lg:col-span-5 lg:border-2 w-[82%]">
+                  <div className="px-6 py-6">
+                    <Header />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
       </body>
     </html>
   );
