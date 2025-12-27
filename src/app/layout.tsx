@@ -4,6 +4,8 @@ import { Epilogue } from "next/font/google";
 import "./globals.css";
 import Sidebar from "@/components/layouts/sidebar";
 import Header from "@/components/layouts/Header";
+import Logo from "@/components/layouts/sidebar/logo";
+import TopBar from "@/components/layouts/TopBar";
 
 const epilogue = Epilogue({
   subsets: ["latin"],
@@ -34,11 +36,11 @@ export default function RootLayout({
           <div className="border-t">
             <div className="bg-background">
               <div className="flex flex-row">
-                <div className="hidden lg:block w-[18%] lg:border-2 p-4">
-                  test
+                <div className="hidden lg:block w-[18%] lg:border-2 p-4 overflow-auto">
+                  <Logo/>
                 </div>
-                <div className="hidden lg:col-span-5 overflow-auto col-span-6 lg:block w-[82%] lg:border-2 p-4">
-                  test
+                <div className="hidden lg:col-span-5 overflow-auto col-span-6 lg:block w-[82%] -2 p-4">
+                  <TopBar/>
                 </div>
               </div>
               <div className="flex flex-row">
